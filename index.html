@@ -1166,10 +1166,10 @@
             class="iconify text-studio-black" data-icon="mdi:whatsapp" data-width="28"></span></a>
 
     <!-- BOOKING MODAL -->
-    <div id="bookingModal" class="modal-overlay fixed inset-0 z-[60] flex items-center justify-center p-4">
+    <div id="bookingModal" class="modal-overlay fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-4 sm:p-0 pb-0">
         <div class="absolute inset-0 bg-studio-black/80 backdrop-blur-sm" onclick="closeBookingModal()"></div>
-        <div class="modal-content relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-white/8"
-            style="background:rgba(18,18,18,.95);backdrop-filter:blur(40px)">
+        <div class="modal-content relative w-full max-w-lg w-full max-h-[90vh] sm:max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-white/8"
+            style="background:rgba(18,18,18,.95);backdrop-filter:blur(40px);-webkit-overflow-scrolling: touch;">
             <div class="sticky top-0 z-10 px-6 pt-6 pb-4 border-b border-white/5"
                 style="background:rgba(18,18,18,.95);backdrop-filter:blur(20px)">
                 <div class="flex items-center justify-between">
@@ -1181,7 +1181,7 @@
                             class="iconify text-studio-muted" data-icon="mdi:close" data-width="18"></span></button>
                 </div>
             </div>
-            <form id="bookingForm" class="px-6 py-6 space-y-5" onsubmit="return false">
+            <form id="bookingForm" class="px-5 sm:px-6 py-6 space-y-5 pb-24 sm:pb-6" onsubmit="return false">
                 <div><label
                         class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-2">Full
                         Name <span class="text-red-400/70">*</span></label><input type="text" id="bookName"
@@ -1237,7 +1237,7 @@
                 <div id="timeSlotSection" class="hidden"><label
                         class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-3">Preferred
                         Time <span class="text-red-400/70">*</span></label>
-                    <div id="timeSlotGrid" class="grid grid-cols-4 gap-2"></div>
+                    <div id="timeSlotGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-2"></div>
                     <p id="bookTimeError" class="text-[11px] text-red-400/80 mt-1.5 hidden">Please select a time slot
                     </p>
                     <p id="noSlotsMsg" class="text-[11px] text-studio-light/60 mt-2 hidden">No available slots for this
