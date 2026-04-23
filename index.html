@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiky Beauty Studio — Luxury Lash & Brow Artistry</title>
+    <link rel="icon" href="image-folder/favicon.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            black: '#0A0A0A', dark: '#111111', charcoal: '#1A1A1A',
+                            grey: '#2A2A2A', mid: '#555555', light: '#888888',
+                            muted: '#AAAAAA', silver: '#CCCCCC', pale: '#E8E8E8',
+                            white: '#FAFAFA', snow: '#FFFFFF', whatsapp: '#25D366',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'glow-pulse': 'glowPulse 2.5s ease-in-out infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'modal-in': 'modalIn 0.4s cubic-bezier(0.4,0,0.2,1) forwards',
+                        'success-pop': 'successPop 0.5s cubic-bezier(0.4,0,0.2,1) forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0A;
+            color: #FAFAFA;
+            overflow-x: hidden
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(37, 211, 102, .15), 0 0 40px rgba(37, 211, 102, .05)
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(37, 211, 102, .3), 0 0 60px rgba(37, 211, 102, .1)
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(.8);
+                opacity: 0
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            20%,
+            60% {
+                transform: translateX(-6px)
+            }
+
+            40%,
+            80% {
+                transform: translateX(6px)
+            }
+        }
+
+        .text-shimmer {
+            background: linear-gradient(90deg, #FAFAFA 0%, #CCC 50%, #FAFAFA 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to top, #0A0A0A 0%, rgba(10, 10, 10, .7) 30%, rgba(10, 10, 10, .2) 60%, rgba(10, 10, 10, .4) 100%)
+        }
+
+        .hero-side-gradient {
+            background: linear-gradient(to right, #0A0A0A 0%, rgba(10, 10, 10, .6) 40%, transparent 100%)
+        }
+
+        .divider-glow {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, .1), transparent)
+        }
+
+        .service-image-overlay {
+            background: linear-gradient(to top, rgba(10, 10, 10, .9) 0%, rgba(10, 10, 10, .3) 50%, transparent 100%)
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, .03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .06);
+            transition: all .5s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, .06);
+            border-color: rgba(255, 255, 255, .12);
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .5)
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, .8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, .04)
+        }
+
+        .whatsapp-glow {
+            animation: glowPulse 2.5s ease-in-out infinite;
+            transition: all .3s ease
+        }
+
+        .whatsapp-glow:hover {
+            box-shadow: 0 0 40px rgba(37, 211, 102, .4), 0 0 80px rgba(37, 211, 102, .15);
+            transform: scale(1.03)
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all .8s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform .4s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0)
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: #FAFAFA;
+            font-family: 'Inter', sans-serif;
+            transition: all .3s ease
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(37, 211, 102, .4);
+            background: rgba(255, 255, 255, .06);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, .08)
+        }
+
+        .form-input::placeholder {
+            color: #555;
+            font-weight: 300
+        }
+
+        .form-input:hover:not(:focus) {
+            border-color: rgba(255, 255, 255, .15)
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(.7);
+            cursor: pointer;
+            opacity: .5;
+            transition: opacity .3s
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1
+        }
+
+        select.form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center
+        }
+
+        select.form-input option {
+            background: #1A1A1A;
+            color: #FAFAFA
+        }
+
+        .time-slot {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: #AAA;
+            transition: all .25s ease;
+            cursor: pointer;
+            user-select: none
+        }
+
+        .time-slot:hover:not(.disabled):not(.selected) {
+            background: rgba(255, 255, 255, .06);
+            border-color: rgba(255, 255, 255, .15);
+            color: #FAFAFA
+        }
+
+        .time-slot.selected {
+            background: rgba(37, 211, 102, .1);
+            border-color: rgba(37, 211, 102, .4);
+            color: #25D366
+        }
+
+        .time-slot.disabled {
+            opacity: .25;
+            cursor: not-allowed;
+            pointer-events: none
+        }
+
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .modal-overlay.active .modal-content {
+            animation: modalIn .4s cubic-bezier(.4, 0, .2, 1) forwards
+        }
+
+        .success-check {
+            animation: successPop .5s cubic-bezier(.4, 0, .2, 1) forwards
+        }
+
+        .shake {
+            animation: shake .4s ease
+        }
+
+        .field-error {
+            border-color: rgba(239, 68, 68, .5) !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, .08) !important
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A2A;
+            border-radius: 3px
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-16 md:h-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white/40 transition-colors duration-300 overflow-hidden bg-white/10">
+                    <img src="image-folder/new-logo-.webp" alt="Kiky Logo"
+                        class="w-full h-full object-cover scale-[1.35] md:scale-150">
+                </div>
+                <div class="hidden sm:block">
+                    <span class="font-serif text-base md:text-lg tracking-wide text-studio-white">Kiky Beauty</span>
+                    <span
+                        class="block text-[9px] uppercase tracking-[0.25em] text-studio-muted font-sans -mt-0.5">Studio</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services"
+                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors duration-300 tracking-wide">Services</a>
+                <a href="#about"
+                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors duration-300 tracking-wide">About</a>
+                <a href="#gallery"
+                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors duration-300 tracking-wide">Gallery</a>
+                <a href="#reviews"
+                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors duration-300 tracking-wide">Reviews</a>
+                <a href="#contact"
+                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors duration-300 tracking-wide">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openBookingModal()"
+                    class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-studio-whatsapp/10 border border-studio-whatsapp/20 text-studio-whatsapp text-xs font-medium uppercase tracking-widest rounded-full hover:bg-studio-whatsapp/20 transition-all duration-300">
+                    <span class="iconify" data-icon="mdi:whatsapp" data-width="16"></span>Book Now
+                </button>
+                <button id="menuBtn"
+                    class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 group">
+                    <span class="w-5 h-[1px] bg-studio-white transition-all duration-300 group-hover:w-6"
+                        id="menuLine1"></span>
+                    <span class="w-4 h-[1px] bg-studio-white transition-all duration-300 group-hover:w-5"
+                        id="menuLine2"></span>
+                    <span class="w-5 h-[1px] bg-studio-white transition-all duration-300 group-hover:w-3"
+                        id="menuLine3"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobileMenu"
+        class="mobile-menu fixed top-0 right-0 w-full h-full z-40 bg-studio-black/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
+        <a href="#services" class="font-serif text-3xl text-studio-white hover:text-studio-muted transition-colors"
+            onclick="closeMobileMenu()">Services</a>
+        <a href="#about" class="font-serif text-3xl text-studio-white hover:text-studio-muted transition-colors"
+            onclick="closeMobileMenu()">About</a>
+        <a href="#gallery" class="font-serif text-3xl text-studio-white hover:text-studio-muted transition-colors"
+            onclick="closeMobileMenu()">Gallery</a>
+        <a href="#reviews" class="font-serif text-3xl text-studio-white hover:text-studio-muted transition-colors"
+            onclick="closeMobileMenu()">Reviews</a>
+        <a href="#contact" class="font-serif text-3xl text-studio-white hover:text-studio-muted transition-colors"
+            onclick="closeMobileMenu()">Contact</a>
+        <div class="mt-6 divider-glow w-24"></div>
+        <button onclick="closeMobileMenu();openBookingModal();"
+            class="mt-2 inline-flex items-center gap-3 px-8 py-3.5 bg-studio-whatsapp text-studio-black text-sm font-semibold uppercase tracking-widest rounded-full whatsapp-glow">
+            <span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span>Book via WhatsApp
+        </button>
+    </div>
+
+    <section class="relative min-h-screen flex items-end overflow-hidden">
+        <div class="absolute inset-0">
+            <!-- Mobile banner -->
+            <img src="image-folder/mobile-banner.webp" alt="Professional eyelash extensions"
+                class="md:hidden w-full h-full object-contain object-center animate-fade-in"
+                style="animation-duration:1.5s; background:#0A0A0A;">
+            <!-- Desktop banner -->
+            <img src="image-folder/web-banner.webp" alt="Professional eyelash extensions"
+                class="hidden md:block w-full h-full object-contain object-center animate-fade-in"
+                style="animation-duration:1.5s; background:#0A0A0A;">
+            <div class="absolute inset-0 hero-gradient"></div>
+            <div class="absolute inset-0 hero-side-gradient hidden md:block"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-20 md:pb-28 w-full">
+            <div class="max-w-2xl">
+                <div class="opacity-0 animate-fade-in-up" style="animation-delay:300ms">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-[10px] uppercase tracking-[0.3em] text-studio-silver font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-studio-whatsapp animate-pulse"></span>Now Accepting New
+                        Clients
+                    </span>
+                </div>
+                <h1 class="mt-6 md:mt-8 opacity-0 animate-fade-in-up" style="animation-delay:500ms">
+                    <span
+                        class="block font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] tracking-tight text-studio-white">The
+                        Art of</span>
+                    <span
+                        class="block font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl italic leading-[1.05] tracking-tight text-shimmer mt-1">Perfect
+                        Lashes</span>
+                </h1>
+                <p class="mt-5 md:mt-6 text-sm md:text-base font-light leading-relaxed text-studio-muted max-w-md opacity-0 animate-fade-in-up"
+                    style="animation-delay:700ms">Where precision meets artistry. Luxury lash & brow treatments crafted
+                    with the finest materials and meticulous attention to detail.</p>
+                <div class="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 opacity-0 animate-fade-in-up"
+                    style="animation-delay:900ms">
+                    <button onclick="openBookingModal()"
+                        class="whatsapp-glow inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-studio-whatsapp text-studio-black text-sm font-semibold uppercase tracking-widest rounded-full">
+                        <span class="iconify" data-icon="mdi:whatsapp" data-width="18"></span>Book via WhatsApp
+                    </button>
+                    <a href="#services"
+                        class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/15 text-studio-white text-sm font-medium uppercase tracking-widest rounded-full hover:bg-white/5 hover:border-white/25 transition-all duration-300">
+                        View Services<span class="iconify" data-icon="mdi:arrow-down" data-width="16"></span>
+                    </a>
+                </div>
+                <div class="mt-10 md:mt-14 flex items-center gap-6 opacity-0 animate-fade-in"
+                    style="animation-delay:1200ms">
+                    <div class="flex -space-x-2">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+                            class="w-8 h-8 rounded-full border-2 border-studio-black object-cover" alt="">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                            class="w-8 h-8 rounded-full border-2 border-studio-black object-cover" alt="">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face"
+                            class="w-8 h-8 rounded-full border-2 border-studio-black object-cover" alt="">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <span class="iconify text-amber-400" data-icon="mdi:star" data-width="13"></span><span
+                                class="iconify text-amber-400" data-icon="mdi:star" data-width="13"></span><span
+                                class="iconify text-amber-400" data-icon="mdi:star" data-width="13"></span><span
+                                class="iconify text-amber-400" data-icon="mdi:star" data-width="13"></span><span
+                                class="iconify text-amber-400" data-icon="mdi:star" data-width="13"></span>
+                        </div>
+                        <span class="text-[11px] text-studio-light font-light">500+ Happy Clients</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-0 animate-fade-in"
+            style="animation-delay:1500ms">
+            <span class="text-[9px] uppercase tracking-[0.3em] text-studio-light">Scroll</span>
+            <div class="w-[1px] h-8 bg-gradient-to-b from-white/30 to-transparent animate-pulse"></div>
+        </div>
+    </section>
+
+    <div class="bg-studio-charcoal border-y border-white/5 py-3 overflow-hidden">
+        <div class="flex animate-marquee whitespace-nowrap">
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium"> Foxy Natural
+                Lash</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Russian
+                Lash</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Brow
+                Bomber</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Double
+                Lash</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Lash
+                Lift Korea</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Anime
+                Wispy</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Cateye
+                Lash</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Foxy Double
+                Lash</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Foxy Natural
+                Lash</span><span class="mx-4 text-studio-grey">✦</span>
+            <span class="mx-8 text-[10px] uppercase tracking-[0.4em] text-studio-light font-medium">Potong
+                Alis</span><span class="mx-4 text-studio-grey">✦</span>
+        </div>
+    </div>
+
+    <section id="about" class="py-20 md:py-32 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 md:mb-20 scroll-reveal">
+                <span class="text-[10px] uppercase tracking-[0.3em] text-studio-light font-medium">Why Choose Us</span>
+                <h2
+                    class="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-studio-white">
+                    Crafted with <span class="italic text-studio-muted">Precision</span></h2>
+                <p class="mt-4 text-sm font-light text-studio-muted max-w-lg mx-auto leading-relaxed">Every detail
+                    matters. We use only premium materials and advanced techniques to deliver flawless, long-lasting
+                    results.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+                <div class="glass-card rounded-2xl p-8 md:p-10 scroll-reveal" style="transition-delay:100ms">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-white/5 border border-white/8 flex items-center justify-center mb-6">
+                        <span class="iconify text-studio-silver" data-icon="mdi:diamond-stone" data-width="22"></span>
+                    </div>
+                    <h3 class="font-serif text-xl md:text-2xl font-medium text-studio-white mb-3">Premium Materials</h3>
+                    <p class="text-sm font-light leading-relaxed text-studio-muted">We exclusively use top-tier Korean
+                        and Japanese lash extensions, ensuring lightweight comfort and a natural, flawless look that
+                        lasts.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 md:p-10 scroll-reveal" style="transition-delay:200ms">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-white/5 border border-white/8 flex items-center justify-center mb-6">
+                        <span class="iconify text-studio-silver" data-icon="mdi:certificate-outline"
+                            data-width="22"></span>
+                    </div>
+                    <h3 class="font-serif text-xl md:text-2xl font-medium text-studio-white mb-3">Certified Artists</h3>
+                    <p class="text-sm font-light leading-relaxed text-studio-muted">Our team holds international
+                        certifications and regularly trains with world-renowned lash masters to stay at the forefront of
+                        technique.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 md:p-10 scroll-reveal" style="transition-delay:300ms">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-white/5 border border-white/8 flex items-center justify-center mb-6">
+                        <span class="iconify text-studio-silver" data-icon="mdi:heart-outline" data-width="22"></span>
+                    </div>
+                    <h3 class="font-serif text-xl md:text-2xl font-medium text-studio-white mb-3">Gentle Technique</h3>
+                    <p class="text-sm font-light leading-relaxed text-studio-muted">Our isolation method is painless and
+                        safe for your natural lashes. We prioritize lash health without compromising on fullness or
+                        curl.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="divider-glow"></div>
+    </div>
+
+    <section id="services" class="py-20 md:py-32 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 md:mb-20 gap-6 scroll-reveal">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-studio-light font-medium">Our
+                        Services</span>
+                    <h2
+                        class="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-studio-white">
+                        Treatment <span class="italic text-studio-muted">Menu</span></h2>
+                </div>
+                <p class="text-sm font-light text-studio-muted max-w-sm leading-relaxed">Each service is tailored to
+                    your unique eye shape and desired look. Consultation included with every appointment.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 md:gap-5">
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:50ms" onclick="openBookingModal('Foxy Natural Lash')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img
+                            src="image-folder/Foxy Natural Lash_6_11zon.webp" alt="Foxy Natural Lash"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                        <div class="absolute top-3 left-3"><span
+                                class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-[8px] uppercase tracking-[0.15em] text-studio-silver font-medium">Popular</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Foxy Natural Lash
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Classic 1:1 extension</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Subtle
+                            enhancement mimicking your natural lash pattern. Perfect for an everyday look.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>3-4 wks</span><button
+                                onclick="openBookingModal('Foxy Natural Lash')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:100ms" onclick="openBookingModal('Russian Lash')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img src="image-folder/Russian Lash_7_11zon.webp"
+                            alt="Russian Lash"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                        <div class="absolute top-3 left-3"><span
+                                class="px-2.5 py-1 rounded-full bg-studio-whatsapp/15 backdrop-blur-md border border-studio-whatsapp/20 text-[8px] uppercase tracking-[0.15em] text-studio-whatsapp font-medium">Bestseller</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Russian
+                                    Lash</h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Handmade fan technique</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Ultra-fine
+                            0.03mm lashes fanned into voluminous blooms. Dramatic yet weightless.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>3-4 wks</span><button
+                                onclick="openBookingModal('Russian Lash')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:150ms" onclick="openBookingModal('Brow Bomber')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img src="image-folder/Brow Bomber_2_11zon.webp"
+                            alt="Brow Bomber"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Brow Bomber
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Lamination & tinting</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">
+                            Keratin-infused lamination that shapes, lifts, and tints your brows into a feathery arch.
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>4-6 wks</span><button
+                                onclick="openBookingModal('Brow Bomber')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:200ms" onclick="openBookingModal('Double Lash')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img src="image-folder/Double Lash_1_11zon.webp"
+                            alt="Double Lash"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Double Lash
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Ultra-dense 0.03mm</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">800+ lashes
+                            per eye for a show-stopping, red-carpet worthy fullness.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>3-4 wks</span><button
+                                onclick="openBookingModal('Double Lash')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:250ms" onclick="openBookingModal('Lash Lift Korea')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img
+                            src="image-folder/Lash Lift Korea_9_11zon.webp" alt="Lash Lift Korea"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Lash Lift Korea
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Perm & tint combo</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Semi-permanent
+                            curl and tint for your natural lashes. Wake up perfectly lifted.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>6-8 wks</span><button
+                                onclick="openBookingModal('Lash Lift Korea')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:50ms" onclick="openBookingModal('Anime Wispy')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img
+                            src="image-folder/Wispy 10.32.26 PM_3_11zon.webp" alt="Anime Wispy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Anime Wispy
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Classic + volume mix</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Best of both
+                            worlds — classic singles paired with volume fans for textured fullness.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>3-4 wks</span><button
+                                onclick="openBookingModal('Anime Wispy')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:100ms" onclick="openBookingModal('Cateye Lash')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img src="image-folder/Cateye Lash_8_11zon.webp"
+                            alt="Cateye Lash"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Cateye
+                                    Lash </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Within 2-3 weeks</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Touch-up for
+                            your classic set. Replaces shed lashes to maintain fullness.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>2-3 wks</span><button
+                                onclick="openBookingModal('Cateye Lash')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:150ms" onclick="openBookingModal('Foxy Double Lash')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img
+                            src="image-folder/Foxy Double Lash_4_11zon.webp" alt="Foxy Double Lash"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Foxy Double Lash
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Within 2-3 weeks</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Maintain your
+                            volume or mega set. Rebuilds fans where lashes have shed naturally.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>2-3 wks</span><button
+                                onclick="openBookingModal('Foxy Double Lash')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:200ms" onclick="openBookingModal('Foxy Natural Lash')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img
+                            src="image-folder/Foxy Natural Lash_6_11zon.webp" alt="Foxy Natural Lash"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Foxy Natural Lash
+                                </h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Safe professional</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Pain-free
+                            removal using professional-grade adhesive dissolvent. No damage to natural lashes.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:shield-check-outline" data-width="11"></span>Safe</span><button
+                                onclick="openBookingModal('Foxy Natural Lash')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden group scroll-reveal cursor-pointer"
+                    style="transition-delay:250ms" onclick="openBookingModal('Potong Alis')">
+                    <div class="relative h-48 lg:h-52 overflow-hidden"><img src="image-folder/Cukur Alis_5_11zon.webp"
+                            alt="Potong Alis"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 service-image-overlay"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-medium text-studio-white leading-tight">Potong Alis</h3>
+                                <p class="mt-1 text-[11px] text-studio-muted font-light">Wax + tint combo</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs font-light leading-relaxed text-studio-muted line-clamp-2">Professional
+                            shaping with premium wax followed by a custom-matched tint for defined brows.</p>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between"><span
+                                class="text-[10px] text-studio-light flex items-center gap-1"><span class="iconify"
+                                    data-icon="mdi:refresh" data-width="11"></span>2-3 wks</span><button
+                                onclick="openBookingModal('Potong Alis')"
+                                class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-studio-whatsapp/20 hover:border-studio-whatsapp/30 transition-all duration-300"><span
+                                    class="iconify text-studio-silver" data-icon="mdi:arrow-right"
+                                    data-width="12"></span></button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-32 px-4 sm:px-6 bg-studio-charcoal/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 md:mb-20 scroll-reveal">
+                <span class="text-[10px] uppercase tracking-[0.3em] text-studio-light font-medium">Special Offers</span>
+                <h2
+                    class="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-studio-white">
+                    Limited <span class="italic text-studio-muted">Edition</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                <div class="glass-card rounded-2xl p-8 md:p-10 relative overflow-hidden scroll-reveal cursor-pointer"
+                    style="transition-delay:100ms" onclick="openBookingModal('Lash & Brow Combo')">
+                    <div
+                        class="absolute top-0 right-0 w-40 h-40 bg-studio-whatsapp/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl">
+                    </div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4"><span class="iconify text-studio-whatsapp"
+                                data-icon="mdi:tag-outline" data-width="16"></span><span
+                                class="text-[10px] uppercase tracking-[0.2em] text-studio-whatsapp font-medium">Special
+                                Bundle</span></div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-medium text-studio-white mb-2">Lash & Brow Combo
+                        </h3>
+                        <p class="text-sm font-light text-studio-muted leading-relaxed mb-6">Get Russian Volume lashes +
+                            Brow Bomber treatment together at a special bundle price.</p>
+                        <div class="flex items-center gap-4 mb-6"><span
+                                class="font-sans text-2xl font-medium text-studio-white">Bundle Promo</span></div>
+                        <button onclick="openBookingModal('Lash & Brow Combo')"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-studio-whatsapp/10 border border-studio-whatsapp/20 text-studio-whatsapp text-xs font-medium uppercase tracking-widest rounded-full hover:bg-studio-whatsapp/20 transition-all duration-300"><span
+                                class="iconify" data-icon="mdi:whatsapp" data-width="16"></span>Claim Offer</button>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8 md:p-10 relative overflow-hidden scroll-reveal cursor-pointer"
+                    style="transition-delay:200ms" onclick="openBookingModal('First Visit Gift')">
+                    <div
+                        class="absolute top-0 right-0 w-40 h-40 bg-white/3 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl">
+                    </div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4"><span class="iconify text-studio-silver"
+                                data-icon="mdi:gift-outline" data-width="16"></span><span
+                                class="text-[10px] uppercase tracking-[0.2em] text-studio-silver font-medium">For New
+                                Clients</span></div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-medium text-studio-white mb-2">First Visit Gift
+                        </h3>
+                        <p class="text-sm font-light text-studio-muted leading-relaxed mb-6">Book any full-set service
+                            and receive a complimentary lash bath treatment + aftercare kit.</p>
+                        <div class="flex items-center gap-3 mb-6"><span
+                                class="font-sans text-sm font-medium text-studio-white">Free aftercare kit</span><span
+                                class="px-2 py-0.5 rounded-full bg-white/10 text-[9px] uppercase tracking-wider text-studio-silver">Bonus
+                                Gift</span></div><button onclick="openBookingModal('First Visit Gift')"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-studio-white text-xs font-medium uppercase tracking-widest rounded-full hover:bg-white/10 transition-all duration-300"><span
+                                class="iconify" data-icon="mdi:whatsapp" data-width="16"></span>Book First
+                            Visit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 md:py-32 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 md:mb-20 scroll-reveal"><span
+                    class="text-[10px] uppercase tracking-[0.3em] text-studio-light font-medium">Portfolio</span>
+                <h2
+                    class="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-studio-white">
+                    Our <span class="italic text-studio-muted">Work</span></h2>
+            </div>
+            <div class="columns-2 md:columns-3 gap-4 md:gap-5 space-y-4 md:space-y-5">
+                <div class="break-inside-avoid rounded-xl overflow-hidden group scroll-reveal">
+                    <div class="relative"><img src="image-folder/Russian Lash_7_11zon.webp" alt=""
+                            class="w-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-end p-4 opacity-0 group-hover:opacity-100">
+                            <span class="font-serif text-sm text-white">Russian Lash</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden group scroll-reveal"
+                    style="transition-delay:100ms">
+                    <div class="relative"><img src="image-folder/Foxy Natural Lash_6_11zon.webp" alt=""
+                            class="w-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-end p-4 opacity-0 group-hover:opacity-100">
+                            <span class="font-serif text-sm text-white">Natural Lash</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden group scroll-reveal"
+                    style="transition-delay:200ms">
+                    <div class="relative"><img src="image-folder/Double Lash_1_11zon.webp" alt=""
+                            class="w-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-end p-4 opacity-0 group-hover:opacity-100">
+                            <span class="font-serif text-sm text-white">Mega Volume</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden group scroll-reveal"
+                    style="transition-delay:100ms">
+                    <div class="relative"><img src="image-folder/Brow Bomber_2_11zon.webp" alt=""
+                            class="w-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-end p-4 opacity-0 group-hover:opacity-100">
+                            <span class="font-serif text-sm text-white">Brow Bomber</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden group scroll-reveal"
+                    style="transition-delay:200ms">
+                    <div class="relative"><img src="image-folder/Wispy 10.32.26 PM_3_11zon.webp" alt=""
+                            class="w-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-end p-4 opacity-0 group-hover:opacity-100">
+                            <span class="font-serif text-sm text-white">Hybrid Set</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden group scroll-reveal"
+                    style="transition-delay:300ms">
+                    <div class="relative"><img src="image-folder/Lash Lift Korea_9_11zon.webp" alt=""
+                            class="w-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500 flex items-end p-4 opacity-0 group-hover:opacity-100">
+                            <span class="font-serif text-sm text-white">Lash Lift & Tint</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="divider-glow"></div>
+    </div>
+
+    <section id="reviews" class="py-20 md:py-32 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 md:mb-20 scroll-reveal"><span
+                    class="text-[10px] uppercase tracking-[0.3em] text-studio-light font-medium">Testimonials</span>
+                <h2
+                    class="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-studio-white">
+                    Client <span class="italic text-studio-muted">Love</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+                <div class="glass-card rounded-2xl p-7 md:p-8 scroll-reveal" style="transition-delay:100ms">
+                    <div class="flex items-center gap-1 mb-4"><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span></div>
+                    <p class="text-sm font-light leading-relaxed text-studio-muted italic mb-6">"Absolutely obsessed
+                        with my Russian Volume set! Kiky is incredibly talented — the lashes look so natural yet full."
+                    </p>
+                    <div class="flex items-center gap-3"><img
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+                            alt="" class="w-10 h-10 rounded-full object-cover">
+                        <div><span class="text-sm font-medium text-studio-white block">Sophie M.</span><span
+                                class="text-[11px] text-studio-light">Russian Volume Client</span></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-7 md:p-8 scroll-reveal" style="transition-delay:200ms">
+                    <div class="flex items-center gap-1 mb-4"><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span></div>
+                    <p class="text-sm font-light leading-relaxed text-studio-muted italic mb-6">"I was nervous about my
+                        first time but Kiky made me feel so comfortable. My natural lashes feel perfectly healthy too!"
+                    </p>
+                    <div class="flex items-center gap-3"><img
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                            alt="" class="w-10 h-10 rounded-full object-cover">
+                        <div><span class="text-sm font-medium text-studio-white block">Emma L.</span><span
+                                class="text-[11px] text-studio-light">Natural Lash Client</span></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-7 md:p-8 scroll-reveal" style="transition-delay:300ms">
+                    <div class="flex items-center gap-1 mb-4"><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star"
+                            data-width="14"></span><span class="iconify text-amber-400" data-icon="mdi:star-half-full"
+                            data-width="14"></span></div>
+                    <p class="text-sm font-light leading-relaxed text-studio-muted italic mb-6">"The Brow Bomber
+                        treatment changed my life! My brows have never looked this good. Already booked my next
+                        session!"</p>
+                    <div class="flex items-center gap-3"><img
+                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face"
+                            alt="" class="w-10 h-10 rounded-full object-cover">
+                        <div><span class="text-sm font-medium text-studio-white block">Olivia R.</span><span
+                                class="text-[11px] text-studio-light">Brow Bomber Client</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 md:py-32 px-4 sm:px-6 bg-studio-charcoal/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+                <div class="scroll-reveal">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-studio-light font-medium">Get in
+                        Touch</span>
+                    <h2
+                        class="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-studio-white">
+                        Ready to <span class="italic text-studio-muted">Transform?</span></h2>
+                    <p class="mt-5 text-sm font-light text-studio-muted leading-relaxed max-w-md">Book your appointment
+                        with our easy booking form or send us a direct message via WhatsApp.</p>
+                    <div class="mt-8"><button onclick="openBookingModal()"
+                            class="whatsapp-glow inline-flex items-center gap-3 px-10 py-5 bg-studio-whatsapp text-studio-black text-base font-semibold uppercase tracking-widest rounded-full"><span
+                                class="iconify" data-icon="mdi:calendar-check" data-width="24"></span>Book
+                            Appointment</button></div>
+                    <div class="mt-10 space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-studio-silver" data-icon="mdi:map-marker-outline"
+                                    data-width="18"></span>
+                            </div>
+                            <div><span class="text-sm font-medium text-studio-white block">Studio Location</span><span
+                                    class="text-sm font-light text-studio-muted">Villa Pesona Asri Blok A12
+                                    No.10<br>Batam Center, Kepulauan Riau 29464</span></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-studio-silver" data-icon="mdi:phone-outline"
+                                    data-width="18"></span>
+                            </div>
+                            <div><span class="text-sm font-medium text-studio-white block">Phone Number</span><span
+                                    class="text-sm font-light text-studio-muted">+62 812-3456-7890</span></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-studio-silver" data-icon="mdi:clock-outline"
+                                    data-width="18"></span>
+                            </div>
+                            <div><span class="text-sm font-medium text-studio-white block">Working Hours</span><span
+                                    class="text-sm font-light text-studio-muted">Buka Tiap Hari<br>09:00 – 21:00</span></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-studio-silver" data-icon="mdi:instagram"
+                                    data-width="18"></span>
+                            </div>
+                            <div><span class="text-sm font-medium text-studio-white block">Instagram</span><a href="https://instagram.com/kikybeautystudio" target="_blank"
+                                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors">@kikybeautystudio</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-studio-silver" data-icon="simple-icons:tiktok"
+                                    data-width="15"></span>
+                            </div>
+                            <div><span class="text-sm font-medium text-studio-white block">TikTok</span><a href="https://tiktok.com/@kiky.beauty.studio." target="_blank"
+                                    class="text-sm font-light text-studio-muted hover:text-studio-white transition-colors">@kiky.beauty.studio.</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-reveal" style="transition-delay:200ms">
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <div class="relative"><img src="image-folder/web-banner.webp" alt="Studio"
+                                class="w-full h-auto block" style="background:#111;">
+                            <div class="absolute inset-0 bg-gradient-to-t from-studio-black/60 to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5"><span
+                                    class="font-serif text-lg text-white">Kiky Beauty Studio</span><span
+                                    class="block text-xs text-studio-silver mt-0.5">Luxury Lash & Brow Artistry</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex items-center justify-between">
+                            <div class="flex items-center gap-2"><span
+                                    class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span><span
+                                    class="text-xs text-studio-light">Currently Accepting Bookings</span></div><a
+                                href="https://maps.google.com" target="_blank"
+                                class="text-xs text-studio-muted hover:text-studio-white transition-colors flex items-center gap-1">Get
+                                Directions<span class="iconify" data-icon="mdi:open-in-new" data-width="12"></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 py-8 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center overflow-hidden bg-white/10">
+                    <img src="image-folder/new-logo-.webp" alt="Kiky Logo"
+                        class="w-full h-full object-cover scale-[1.35] md:scale-[1.6]">
+                </div>
+                <span class="text-xs text-studio-light font-light">© 2025 Kiky Beauty Studio. All rights
+                    reserved.</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://instagram.com/kikybeautystudio" target="_blank" class="text-studio-muted hover:text-studio-white transition-colors"><span class="iconify"
+                        data-icon="mdi:instagram" data-width="18"></span></a>
+                <a href="https://tiktok.com/@kiky.beauty.studio." target="_blank" class="text-studio-muted hover:text-studio-white transition-colors"><span class="iconify"
+                        data-icon="simple-icons:tiktok" data-width="15"></span></a>
+                <a href="https://wa.me/6281266472040" target="_blank"
+                    class="text-studio-muted hover:text-studio-whatsapp transition-colors"><span class="iconify"
+                        data-icon="mdi:whatsapp" data-width="18"></span></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281266472040" target="_blank"
+        class="fixed bottom-6 right-6 z-40 md:hidden w-14 h-14 bg-studio-whatsapp rounded-full flex items-center justify-center shadow-lg whatsapp-glow"><span
+            class="iconify text-studio-black" data-icon="mdi:whatsapp" data-width="28"></span></a>
+
+    <!-- BOOKING MODAL -->
+    <div id="bookingModal" class="modal-overlay fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-studio-black/80 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        <div class="modal-content relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-white/8"
+            style="background:rgba(18,18,18,.95);backdrop-filter:blur(40px)">
+            <div class="sticky top-0 z-10 px-6 pt-6 pb-4 border-b border-white/5"
+                style="background:rgba(18,18,18,.95);backdrop-filter:blur(20px)">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl font-medium text-studio-white">Book Appointment</h3>
+                        <p class="text-xs text-studio-muted mt-0.5">Fill in the details & we'll confirm via WhatsApp</p>
+                    </div><button onclick="closeBookingModal()"
+                        class="w-9 h-9 rounded-full bg-white/5 border border-white/8 flex items-center justify-center hover:bg-white/10 transition-colors"><span
+                            class="iconify text-studio-muted" data-icon="mdi:close" data-width="18"></span></button>
+                </div>
+            </div>
+            <form id="bookingForm" class="px-6 py-6 space-y-5" onsubmit="return false">
+                <div><label
+                        class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-2">Full
+                        Name <span class="text-red-400/70">*</span></label><input type="text" id="bookName"
+                        placeholder="e.g. Sarah Johnson" class="form-input w-full px-4 py-3 rounded-xl text-sm"
+                        required>
+                    <p id="bookNameError" class="text-[11px] text-red-400/80 mt-1.5 hidden">Please enter your name</p>
+                </div>
+                <div><label
+                        class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-2">Phone
+                        Number <span class="text-red-400/70">*</span></label>
+                    <div class="relative"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-studio-muted"><span
+                                class="iconify" data-icon="mdi:phone-outline" data-width="15"></span></span><input
+                            type="tel" id="bookPhone" placeholder="+1 234 567 8900"
+                            class="form-input w-full pl-10 pr-4 py-3 rounded-xl text-sm" required></div>
+                    <p id="bookPhoneError" class="text-[11px] text-red-400/80 mt-1.5 hidden">Please enter a valid phone
+                        number</p>
+                </div>
+                <div><label
+                        class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-2">Service
+                        <span class="text-red-400/70">*</span></label><select id="bookService"
+                        class="form-input w-full px-4 py-3 rounded-xl text-sm pr-10" required
+                        onchange="updateDurationHint()">
+                        <option value="" disabled selected>Select a service...</option>
+                        <option value="Foxy Natural Lash">Foxy Natural Lash</option>
+                        <option value="Russian Lash">Russian Lash</option>
+                        <option value="Brow Bomber">Brow Bomber</option>
+                        <option value="Double Lash">Double Lash</option>
+                        <option value="Lash Lift Korea">Lash Lift Korea</option>
+                        <option value="Anime Wispy">Anime Wispy</option>
+                        <option value="Cateye Lash">Cateye Lash</option>
+                        <option value="Foxy Double Lash">Foxy Double Lash</option>
+                        <option value="Foxy Natural Lash">Foxy Natural Lash</option>
+                        <option value="Potong Alis">Potong Alis</option>
+                        <option value="Lash & Brow Combo">Lash & Brow Combo</option>
+                        <option value="First Visit Gift">First Visit Gift (specify in notes)</option>
+                    </select>
+                    <p id="bookServiceError" class="text-[11px] text-red-400/80 mt-1.5 hidden">Please select a service
+                    </p>
+                    <p id="durationHint"
+                        class="text-[11px] text-studio-whatsapp/70 mt-1.5 hidden flex items-center gap-1"><span
+                            class="iconify" data-icon="mdi:clock-outline" data-width="12"></span><span
+                            id="durationText"></span></p>
+                </div>
+                <div><label
+                        class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-2">Preferred
+                        Date <span class="text-red-400/70">*</span></label>
+                    <div class="relative"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-studio-muted"><span
+                                class="iconify" data-icon="mdi:calendar-outline" data-width="16"></span></span><input
+                            type="date" id="bookDate" class="form-input w-full pl-10 pr-4 py-3 rounded-xl text-sm"
+                            required onchange="generateTimeSlots()"></div>
+                    <p id="bookDateError" class="text-[11px] text-red-400/80 mt-1.5 hidden">Please select a date</p>
+                </div>
+                <div id="timeSlotSection" class="hidden"><label
+                        class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-3">Preferred
+                        Time <span class="text-red-400/70">*</span></label>
+                    <div id="timeSlotGrid" class="grid grid-cols-4 gap-2"></div>
+                    <p id="bookTimeError" class="text-[11px] text-red-400/80 mt-1.5 hidden">Please select a time slot
+                    </p>
+                    <p id="noSlotsMsg" class="text-[11px] text-studio-light/60 mt-2 hidden">No available slots for this
+                        date. Please choose another day.</p>
+                </div>
+                <div><label
+                        class="block text-[11px] uppercase tracking-[0.15em] text-studio-light font-medium mb-2">Additional
+                        Notes</label><textarea id="bookNotes" rows="3"
+                        placeholder="Any allergies, preferences, first-time client, etc."
+                        class="form-input w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea></div>
+                <button type="button" id="submitBooking" onclick="submitBookingForm()"
+                    class="whatsapp-glow w-full flex items-center justify-center gap-3 px-6 py-4 bg-studio-whatsapp text-studio-black text-sm font-semibold uppercase tracking-widest rounded-xl mt-2"><span
+                        class="iconify" data-icon="mdi:whatsapp" data-width="20"></span><span id="submitText">Send
+                        Booking via WhatsApp</span><span id="submitSpinner" class="hidden"><span
+                            class="iconify animate-spin" data-icon="mdi:loading" data-width="20"></span></span></button>
+                <p class="text-[10px] text-studio-light/50 text-center leading-relaxed">By booking, you agree to our
+                    cancellation policy. Free cancellation up to 24h before your appointment.</p>
+            </form>
+            <div id="bookingSuccess" class="hidden px-6 py-12 text-center">
+                <div
+                    class="success-check w-20 h-20 mx-auto rounded-full bg-studio-whatsapp/10 border border-studio-whatsapp/20 flex items-center justify-center mb-6">
+                    <span class="iconify text-studio-whatsapp" data-icon="mdi:check-circle" data-width="40"></span>
+                </div>
+                <h3 class="font-serif text-2xl font-medium text-studio-white mb-2">Booking Sent!</h3>
+                <p class="text-sm font-light text-studio-muted leading-relaxed mb-6">Your booking request has been sent
+                    via WhatsApp. We'll confirm within a few minutes.</p>
+                <div id="bookingSummary" class="text-left glass-card rounded-xl p-5 mb-6 space-y-3"></div>
+                <button onclick="closeBookingModal()"
+                    class="px-8 py-3 bg-white/5 border border-white/10 text-studio-white text-xs font-medium uppercase tracking-widest rounded-full hover:bg-white/10 transition-all duration-300">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu'), menuLine1 = document.getElementById('menuLine1'), menuLine2 = document.getElementById('menuLine2'), menuLine3 = document.getElementById('menuLine3');
+        let menuOpen = false;
+        menuBtn.addEventListener('click', () => { menuOpen = !menuOpen; if (menuOpen) { mobileMenu.classList.add('open'); menuLine1.style.transform = 'rotate(45deg) translateY(5px)'; menuLine2.style.opacity = '0'; menuLine3.style.transform = 'rotate(-45deg) translateY(-5px)'; document.body.style.overflow = 'hidden' } else closeMobileMenu() });
+        function closeMobileMenu() { menuOpen = false; mobileMenu.classList.remove('open'); menuLine1.style.transform = ''; menuLine2.style.opacity = ''; menuLine3.style.transform = ''; document.body.style.overflow = '' }
+        const obs = new IntersectionObserver(e => { e.forEach(en => { if (en.isIntersecting) { en.target.classList.add('revealed'); obs.unobserve(en.target) } }) }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.scroll-reveal').forEach(el => obs.observe(el));
+        document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function (e) { const h = this.getAttribute('href'); if (h === '#') return; e.preventDefault(); const t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }) }) });
+        const bookingModal = document.getElementById('bookingModal'), bookingForm = document.getElementById('bookingForm'), bookingSuccess = document.getElementById('bookingSuccess');
+        let selectedTime = null;
+        const serviceDurations = { 'Foxy Natural Lash': '~2 hours', 'Russian Lash': '~2.5 hours', 'Brow Bomber': '~1 hour', 'Double Lash': '~3 hours', 'Lash Lift Korea': '~1 hour', 'Anime Wispy': '~2.5 hours', 'Cateye Lash': '~1 hour', 'Foxy Double Lash': '~1.5 hours', 'Potong Alis': '~45 minutes', 'Lash & Brow Combo': '~3.5 hours', 'First Visit Gift': 'Depends on service' };
+        document.getElementById('bookDate').setAttribute('min', new Date().toISOString().split('T')[0]);
+        function openBookingModal(pre) { bookingForm.classList.remove('hidden'); bookingSuccess.classList.add('hidden'); bookingForm.reset(); selectedTime = null; document.getElementById('timeSlotSection').classList.add('hidden'); document.getElementById('durationHint').classList.add('hidden'); clearAllErrors(); if (pre) { const s = document.getElementById('bookService'); for (let o of s.options) { if (o.value.startsWith(pre)) { s.value = o.value; updateDurationHint(); break } } } bookingModal.classList.add('active'); document.body.style.overflow = 'hidden' }
+        function closeBookingModal() { bookingModal.classList.remove('active'); document.body.style.overflow = '' }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBookingModal() });
+        function updateDurationHint() { const sv = document.getElementById('bookService').value, h = document.getElementById('durationHint'), t = document.getElementById('durationText'); if (sv && serviceDurations[sv]) { t.textContent = 'Estimated duration: ' + serviceDurations[sv]; h.classList.remove('hidden') } else h.classList.add('hidden') }
+        function generateTimeSlots() { const dv = document.getElementById('bookDate').value, g = document.getElementById('timeSlotGrid'), s = document.getElementById('timeSlotSection'), nm = document.getElementById('noSlotsMsg'); selectedTime = null; clearAllErrors(); if (!dv) { s.classList.add('hidden'); return } s.classList.remove('hidden'); nm.classList.add('hidden'); g.innerHTML = ''; const sd = new Date(dv + 'T00:00:00'); let sh = 9, eh = 21; const now = new Date(), isToday = sd.toDateString() === now.toDateString(), ch = now.getHours(), cm = now.getMinutes(); const slots = []; for (let h = sh; h < eh; h++) { slots.push(`${String(h).padStart(2, '0')}:00`); slots.push(`${String(h).padStart(2, '0')}:30`) } let avail = false; slots.forEach(time => { const [h, m] = time.split(':').map(Number), past = isToday && (h < ch || (h === ch && m <= cm)); const b = document.createElement('button'); b.type = 'button'; b.textContent = time; b.className = 'time-slot rounded-lg py-2.5 text-xs font-medium text-center'; if (past) { b.classList.add('disabled'); } else { avail = true; b.onclick = () => selectTimeSlot(b, time) } g.appendChild(b) }); if (!avail) nm.classList.remove('hidden') }
+        function selectTimeSlot(btn, time) { document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected')); btn.classList.add('selected'); selectedTime = time; document.getElementById('bookTimeError').classList.add('hidden') }
+        function clearAllErrors() { document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error')); document.querySelectorAll('[id$="Error"]').forEach(el => el.classList.add('hidden')) }
+        function showError(iid, eid) { const i = document.getElementById(iid), e = document.getElementById(eid); if (i) { i.classList.add('field-error', 'shake'); setTimeout(() => i.classList.remove('shake'), 400) } if (e) e.classList.remove('hidden') }
+        function submitBookingForm() { clearAllErrors(); let v = true; const n = document.getElementById('bookName').value.trim(), p = document.getElementById('bookPhone').value.trim(), sv = document.getElementById('bookService').value, d = document.getElementById('bookDate').value; if (!n) { showError('bookName', 'bookNameError'); v = false } if (!p || p.length < 7) { showError('bookPhone', 'bookPhoneError'); v = false } if (!sv) { showError('bookService', 'bookServiceError'); v = false } if (!d) { showError('bookDate', 'bookDateError'); v = false } if (!selectedTime) { document.getElementById('bookTimeError').classList.remove('hidden'); v = false } if (!v) return; const fd = new Date(d + 'T00:00:00'), fDate = fd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), notes = document.getElementById('bookNotes').value.trim(), dur = serviceDurations[sv] || ''; let msg = `✨ *New Booking Request* ✨\n\n👤 *Name:* ${n}\n📱 *Phone:* ${p}\n💅 *Service:* ${sv}\n🕐 *Duration:* ${dur}\n📅 *Date:* ${fDate}\n⏰ *Time:* ${selectedTime}\n`; if (notes) msg += `📝 *Notes:* ${notes}\n`; msg += `\nPlease confirm my appointment. Thank you! 💚`; document.getElementById('submitText').classList.add('hidden'); document.getElementById('submitSpinner').classList.remove('hidden'); document.getElementById('submitBooking').disabled = true; setTimeout(() => { window.open(`https://wa.me/6281266472040?text=${encodeURIComponent(msg)}`, '_blank'); document.getElementById('submitText').classList.remove('hidden'); document.getElementById('submitSpinner').classList.add('hidden'); document.getElementById('submitBooking').disabled = false; const sum = document.getElementById('bookingSummary'); sum.innerHTML = `<div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-studio-light">Service</span><span class="text-sm text-studio-white font-medium">${sv}</span></div><div class="h-[1px] bg-white/5"></div><div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-studio-light">Date</span><span class="text-sm text-studio-white">${fDate}</span></div><div class="h-[1px] bg-white/5"></div><div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-studio-light">Time</span><span class="text-sm text-studio-white">${selectedTime}</span></div><div class="h-[1px] bg-white/5"></div><div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-studio-light">Duration</span><span class="text-sm text-studio-white">${dur}</span></div>${notes ? `<div class="h-[1px] bg-white/5"></div><div class="flex items-start justify-between gap-4"><span class="text-[11px] uppercase tracking-wider text-studio-light flex-shrink-0">Notes</span><span class="text-sm text-studio-white text-right">${notes}</span></div>` : ''}`; bookingForm.classList.add('hidden'); bookingSuccess.classList.remove('hidden') }, 800) }
+        ['bookName', 'bookPhone', 'bookService', 'bookDate'].forEach(id => { document.getElementById(id).addEventListener('input', function () { this.classList.remove('field-error'); const e = document.getElementById(id + 'Error'); if (e) e.classList.add('hidden') }); document.getElementById(id).addEventListener('change', function () { this.classList.remove('field-error'); const e = document.getElementById(id + 'Error'); if (e) e.classList.add('hidden') }) });
+    </script>
+</body>
+
+</html>
